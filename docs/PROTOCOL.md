@@ -1,0 +1,7 @@
+# Expansion protocol · 29 December 2026
+
+This internal analysis plan extends the completed sub-01 pilot to identifiers sub-02 through sub-10. It is not a public preregistration. The pilot informed the choice of questions and thresholds. Report the nine additional participants separately alongside all ten, including any failures. Use no manual realignment or case selection.
+
+Keep the V3 motor model, motion correction, rigid transforms, mask intensity cutoffs and within-person scoring lattice unchanged. The primary descriptive outcome is the unweighted median participant spatial correlation for each task. Report participant ranges and 95% percentile bootstrap intervals (10,000 resamples of participant rows, seed 20261229). Resample all tasks together. The secondary outcomes are medians of paired Dice at t > 3, 4 and 5. Show sample denominators. If both positive sets are empty, Dice is undefined. Retain one-sided empty comparisons as zero.
+
+Audit both visits for each person. Retain negative changes in normalised mutual information. Review image pairs, scan dimensions, time points, motion estimates, overlap counts and registration output. A failed or missing input, rank-deficient model, nonfinite output or empty common mask is a failure to report. Record any departure from the protocol. Avoid pooling voxels, interpreting statistical significance or making population or surgical accuracy claims.

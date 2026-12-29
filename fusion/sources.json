@@ -1,0 +1,9 @@
+{
+  "dataset_description.json": "beb5d7a9c06b2b4f6739417b2700c7b351c7e1e73f9b14f1950add54a7e2f50e",
+  "sub-01/ses-retest/anat/sub-01_ses-retest_T1w.nii.gz": "a5b40552904c25710c368f03b9741799cfdd78cdc9ecb4681557a6b471dec2fe",
+  "sub-01/ses-retest/func/sub-01_ses-retest_task-fingerfootlips_bold.nii.gz": "7df09e33999435d250185058aa6d187b13c7b84a1ec95ea0bb4d9741ae1f3c18",
+  "sub-01/ses-test/anat/sub-01_ses-test_T1w.nii.gz": "2bbe4430223d9b9ce47d4dab3ff398a69fefbb481cbf3bd136e07f363a73919c",
+  "sub-01/ses-test/func/sub-01_ses-test_task-fingerfootlips_bold.nii.gz": "34f88f0e79f0ea57b8449f3e359ea9cb89608317c295d93389847eb44c203319",
+  "task-fingerfootlips_bold.json": "9fd44f65a772e05282c20bdfa2a9775e02f9a7f562c5c96bbf4fd30632540355",
+  "task-fingerfootlips_events.tsv": "32d8e344b7156fcb275d20a50f7662b42cfce8451a85a6d7c92b5b8e946ebd0c"
+}
