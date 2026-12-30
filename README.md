@@ -1,10 +1,11 @@
 # CortexFrame
+Motor fMRI repeatability across ten participants and two visits, plus a C++ tracking simulator and ROS 2 message checks.
 
 **How much does a motor fMRI map change between visits?** This project measures repeatability in ten people, then explores a separate engineering problem in a virtual tracking experiment. Both show how the choice of measurement can change a conclusion.
 
 Keeni Rajesh Babu · Medical imaging and data science portfolio
 
-[Study methods](docs/METHODS.md) · [Analysis plan](docs/PROTOCOL.md) · [Participant scores](results/participant_scores.csv) · [Summary statistics](results/summary.csv)
+[Tracking replay](#can-motion-history-reveal-a-tool-shift) · [Study methods](docs/METHODS.md) · [Analysis plan](docs/PROTOCOL.md) · [Participant scores](results/participant_scores.csv) · [Summary statistics](results/summary.csv)
 
 ## Motor fMRI across two visits
 
@@ -31,6 +32,31 @@ The [wider-grid sensitivity check](results/wider_summary.csv) changed all three 
 A C++17 forward-kinematics simulation generates a virtual arm trajectory. Python estimates the pose from six noisy markers and writes a ROS 2 recording. A stale-frame check and a residual check rejected all 25 stale frames and all 25 outlier frames. They accepted all 30 frames with an injected 6 mm tool displacement because that offset left the reference markers consistent.
 
 One deterministic run contains 240 frames at 20 Hz. The three fault windows are contiguous events. A round-trip check verifies 670 serialised messages. The image and simulation frames are independent. There is no hardware interface.
+
+### Can motion history reveal a tool shift?
+
+**The shift is visible at its edges.** At a 3 mm threshold, a second check flagged frames 165 and 166 as the tool moved off course. It fell silent for the remaining 28 displaced frames. It also flagged nominal frames 195 and 196 when the tool returned. Frame numbers start at zero.
+
+The [C++17 detector](robot/innovation.cpp) predicts the next position from the last two accepted positions, assuming constant velocity at 50 ms intervals. It reports the Euclidean distance between prediction and observation in mm. A constant offset cancels once all three positions share it. A sudden change in actual motion can also trigger an alert.
+
+| Threshold | Alerts during displacement (30 scored) | Alerts during nominal motion (154 scored) |
+|---:|---:|---:|
+| 1 mm | 6 | 36 |
+| 2 mm | 3 | 3 |
+| 3 mm | 2 | 2 |
+| 5 mm | 2 | 2 |
+| 8 mm | 0 | 0 |
+
+The [replay](robot/replay.py) passes only time, acceptance status and estimated position to the detector. It uses fault labels for scoring afterward. The 50 rejected frames reset history. Six accepted frames are warm-up samples across three segments. Alerts use a strict greater-than comparison and leave the original tracker decisions unchanged.
+
+Run this from the repository root with Python 3.12, NumPy, SciPy and g++ to regenerate the [threshold sweep and frame indices](results/innovation.csv) in memory. All intermediate files stay in a temporary directory.
+
+```bash
+python -m robot.replay
+python -m unittest discover -s tests -p test_replay.py -v
+```
+
+This exploratory sweep uses one simulated displacement and one recovery. Adjacent alerts share samples. A persistent offset would require an independent position reference to confirm. The replay measures neither hardware latency nor clinical performance.
 
 ## Reproduce the results
 
